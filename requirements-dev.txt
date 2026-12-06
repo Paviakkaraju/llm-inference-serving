@@ -1,0 +1,11 @@
+-r requirements.txt
+
+pytest
+pytest-asyncio
+pytest-cov
+ruff
+numpy
+pandas
+matplotlib
+jupyterlab
+transformers
