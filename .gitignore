@@ -221,3 +221,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Model weights and cache
+models/
+.cache/
+*.safetensors
+*.gguf
+
+# Raw benchmark data
+results/raw/*
+!results/raw/.gitkeep
+
+# Runtime logs
+logs/
+*.log
+
+# Monitoring storage
+prometheus-data/
+grafana-data/
+
+# Jupyter
+.ipynb_checkpoints/
