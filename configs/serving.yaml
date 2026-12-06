@@ -1,0 +1,89 @@
+# ==========================================
+# Model configuration
+# ==========================================
+
+model:
+  name: "Qwen/Qwen2.5-7B-Instruct"
+  dtype: "bfloat16"
+  quantization: null
+
+
+# ==========================================
+# Target hardware
+# ==========================================
+
+hardware:
+  gpu_name: "NVIDIA GeForce RTX 4090"
+  gpu_count: 1
+  vram_gib: 24
+
+
+# ==========================================
+# vLLM inference engine
+# ==========================================
+
+vllm:
+  host: "0.0.0.0"
+  port: 8001
+
+  tensor_parallel_size: 1
+
+  gpu_memory_utilization: 0.90
+
+  max_model_len: 2048
+
+  max_num_seqs: 156
+
+  enable_prefix_caching: false
+
+
+# ==========================================
+# FastAPI gateway
+# ==========================================
+
+gateway:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+
+
+# ==========================================
+# Fixed benchmark workload
+# ==========================================
+
+workload:
+  input_tokens: 512
+  output_tokens: 256
+  temperature: 0.0
+  stream: true
+  ignore_eos: true
+
+
+# ==========================================
+# Capacity planning targets
+# ==========================================
+
+capacity:
+  peak_rps: 5
+  target_utilization: 0.70
+
+
+# ==========================================
+# Observability
+# ==========================================
+
+observability:
+  prometheus_port: 9090
+  grafana_port: 3000
+  gpu_exporter_port: 9400
+  scrape_interval_seconds: 5
+
+
+# ==========================================
+# Rental budget
+# ==========================================
+
+budget:
+  currency: "INR"
+  total_budget: 919
+  max_rental_hours: 24
