@@ -252,3 +252,5 @@ grafana-data/
 
 # Jupyter
 .ipynb_checkpoints/
+
+.vscode/
