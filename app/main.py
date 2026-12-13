@@ -9,6 +9,11 @@ from app.config import get_settings
 from app.schemas import ChatCompletionRequest
 from app.inference import InferenceClient, InferenceError
 
+from app.metrics import (
+    MetricsMiddleware,
+    metrics_endpoint,
+)
+
 
 settings = get_settings()
 
@@ -46,6 +51,18 @@ app = FastAPI(
     version=settings.app_version,
     lifespan=lifespan,
 )
+
+
+if settings.enable_metrics:
+
+    app.add_middleware(MetricsMiddleware)
+
+    app.add_api_route(
+        "/metrics",
+        metrics_endpoint,
+        methods=["GET"],
+        include_in_schema=False,
+    )
 
 
 @app.exception_handler(InferenceError)
